@@ -53,3 +53,7 @@ DATA: lo_tasks            TYPE REF TO zcl_collection,
     ENDWHILE.
 ```
 It's easy, isn't it? :sunglasses:
+
+### Debug
+
+Use tcode `SRDEBUG` - Activate Remote Debugging
