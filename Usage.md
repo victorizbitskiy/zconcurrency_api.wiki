@@ -52,8 +52,8 @@ DATA: lo_tasks            TYPE REF TO zcl_collection,
       WRITE: / lv_result.
     ENDWHILE.
 ```
-It's easy, isn't it? :sunglasses:
+It's easy, isn't it?
 
 ### Debug
 
-Use tcode `SRDEBUG` - Activate Remote Debugging
+Use tcode `SRDEBUG` to activate remote debugging :wink:
