@@ -8,4 +8,4 @@ Classes useful in concurrent programming. This package includes a few small clas
 2. [Usage](https://github.com/victorizbitskiy/zconcurrency_api/wiki/Usage)
 
 ## UML Class Diagram
-![UML Class Diagram](https://github.com/victorizbitskiy/zconcurrency_api/blob/main/UML%20Class%20Diagram.png)
+[Diagramm](https://github.com/victorizbitskiy/zconcurrency_api/wiki/UML-Class-Diagram)
