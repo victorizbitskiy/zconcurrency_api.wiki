@@ -1,0 +1,1 @@
+![UML Class Diagram](https://github.com/victorizbitskiy/zconcurrency_api/blob/main/UML%20Class%20Diagram.png)
