@@ -4,15 +4,15 @@ In short, it looks like this:
 
 ```abap
  DATA: lo_tasks            TYPE REF TO zcl_capi_collection,
-          lo_task             TYPE REF TO lcl_task,
-          lo_context          TYPE REF TO lcl_context,
-          ls_params           TYPE lcl_context=>mty_params,
-          lo_executor         TYPE REF TO zcl_capi_executor_service,
-          lo_message_handler  TYPE REF TO zcl_capi_message_handler,
-          lo_results          TYPE REF TO zif_capi_collection,
-          lo_results_iterator TYPE REF TO zif_capi_iterator,
-          lo_result           TYPE REF TO lcl_result,
-          lv_result           TYPE char20.
+       lo_task             TYPE REF TO lcl_task,
+       lo_context          TYPE REF TO lcl_context,
+       ls_params           TYPE lcl_context=>mty_params,
+       lo_executor         TYPE REF TO zcl_capi_executor_service,
+       lo_message_handler  TYPE REF TO zcl_capi_message_handler,
+       lo_results          TYPE REF TO zif_capi_collection,
+       lo_results_iterator TYPE REF TO zif_capi_iterator,
+       lo_result           TYPE REF TO lcl_result,
+       lv_result           TYPE char20.
 
 *   Create collection of tasks
     CREATE OBJECT lo_tasks.
