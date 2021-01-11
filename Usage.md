@@ -1,4 +1,4 @@
-An example of using `ABAP Concurrency API` can be viewed in the report ZCONCURRENCY_API_EXAMPLE.
+An example of using `ABAP Concurrency API` can be viewed in the report **ZCONCURRENCY_API_EXAMPLE**.
 
 In short, it looks like this:
 
