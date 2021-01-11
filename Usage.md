@@ -3,16 +3,16 @@ An example of using `ABAP Concurrency API` can be viewed in the report ZCONCURRE
 In short, it looks like this:
 
 ```abap
-DATA: lo_tasks            TYPE REF TO zcl_collection,
-      lo_task             TYPE REF TO lcl_task,
-      lo_context          TYPE REF TO lcl_context,
-      ls_params           TYPE lcl_context=>mty_params,
-      lo_executor         TYPE REF TO zcl_executor_service,
-      lo_message_handler  TYPE REF TO zcl_message_handler,
-      lo_results          TYPE REF TO zif_collection,
-      lo_results_iterator TYPE REF TO zif_iterator,
-      lo_result           TYPE REF TO lcl_result,
-      lv_result           TYPE char20.
+ DATA: lo_tasks            TYPE REF TO zcl_capi_collection,
+          lo_task             TYPE REF TO lcl_task,
+          lo_context          TYPE REF TO lcl_context,
+          ls_params           TYPE lcl_context=>mty_params,
+          lo_executor         TYPE REF TO zcl_capi_executor_service,
+          lo_message_handler  TYPE REF TO zcl_capi_message_handler,
+          lo_results          TYPE REF TO zif_capi_collection,
+          lo_results_iterator TYPE REF TO zif_capi_iterator,
+          lo_result           TYPE REF TO lcl_result,
+          lv_result           TYPE char20.
 
 *   Create collection of tasks
     CREATE OBJECT lo_tasks.
@@ -29,7 +29,7 @@ DATA: lo_tasks            TYPE REF TO zcl_collection,
         EXPORTING
           io_context = lo_context.
 
-      lo_tasks->zif_collection~add( lo_task ).
+      lo_tasks->zif_capi_collection~add( lo_task ).
     ENDDO.
 
     CREATE OBJECT lo_message_handler.
@@ -37,12 +37,12 @@ DATA: lo_tasks            TYPE REF TO zcl_collection,
     CREATE OBJECT lo_executor
       EXPORTING
         iv_server_group             = 'parallel_generators'
-        iv_max_no_of_tasks          = 10
+        iv_max_no_of_tasks          = 2
         iv_no_resubmission_on_error = abap_false
-        io_message_handler          = lo_message_handler.
+        io_capi_message_handler     = lo_message_handler.
 
 *   Main method
-    lo_results = lo_executor->zif_executor_service~invoke_all( lo_tasks ).
+    lo_results = lo_executor->zif_capi_executor_service~invoke_all( lo_tasks ).
 
     lo_results_iterator = lo_results->get_iterator( ).
 
@@ -51,6 +51,7 @@ DATA: lo_tasks            TYPE REF TO zcl_collection,
       lv_result = lo_result->get( ).
       WRITE: / lv_result.
     ENDWHILE.
+
 ```
 It's easy, isn't it?
 
