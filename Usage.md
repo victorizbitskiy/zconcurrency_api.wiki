@@ -26,7 +26,7 @@ In short, it looks like this (Abap 7.4):
     DATA(lo_results) = lo_executor->zif_capi_executor_service~invoke_all( lo_tasks ).
     DATA(lo_results_iterator) = lo_results->get_iterator( ).
 
-    WHILE lo_results_iterator->has_next( ) = abap_true.
+    WHILE lo_results_iterator->has_next( ).
       lo_result ?= lo_results_iterator->next( ).
       DATA(lv_result) = lo_result->get( ).
       WRITE: / lv_result.
